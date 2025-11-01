@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #login {
+        display: flex;
+        justify-content: start;
+    }
+    .main {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    button {
+        margin-top: 10px;
+    }
+</style>
+<body>
+    <h1 id="main">Log in your account</h1>
+
+    <div id="login" class="main">
+        <label>
+            Username:
+            <input type="text" id="userInput" class="input">
+        </label>
+
+        <label>
+            Password:
+            <input type="password" id="passInput" class="input">
+        </label>
+    </div>
+    <button id="BT">Submit</button>
+    <p id="demo"></p>
+
+<script>
+    let text;
+    const username = document.getElementById("userInput");
+    const password = document.getElementById("passInput");
+    const press = document.getElementById("BT")
+
+    press.addEventListener("click", () =>{
+        const savedname = localStorage.getItem("username");
+        const savedpass = localStorage.getItem("password");
+
+        if(username.value == savedname && password.value == savedpass){
+            document.getElementById("demo").innerHTML="Đăng nhập thành công"
+            window.location.href=""
+        }else{
+            document.getElementById("userInput").style.borderColor="red"
+            document.getElementById("passInput").style.borderColor="red"
+            document.getElementById("demo").innerHTML="sai mật khẩu hoặc tài khoản"
+            document.getElementById("demo").style.color="red"
+        }
+    })
+</script>
+
+</body>
+</html>

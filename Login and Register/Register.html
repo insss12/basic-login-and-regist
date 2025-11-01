@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .register{
+        display: flex;
+        align-items: center;
+    }
+    #bt{
+        margin-top: 10px;
+    }
+</style>
+<body>
+<section class="main">
+    <h1 class="title">Register</h1>
+    <div class="name">
+        Username:
+        <input type="text" class="register" id="username">
+    </div>
+
+    <div class="password">
+        Password:
+        <input type="password" class="register" id="password">
+    </div>
+
+    <div>
+        Email:
+        <input type="email" class="register" id="email">
+    </div>
+    <button id="bt">Register now</button>
+    <p id="demo"></p>
+</section>
+<script>
+    const press = document.getElementById("bt");
+    const inputusername = document.getElementById("username");
+    const inputpassword = document.getElementById("password");
+    const inputemail = document.getElementById("email")
+    let text;
+
+    press.addEventListener("click", () => {
+        if (!inputusername.value || !inputpassword.value || !inputemail.value){
+            document.getElementById("demo").innerHTML="Lỗi";
+            document.getElementById("demo").style.color="red"
+            document.getElementById("username").style.borderColor="red"
+            document.getElementById("password").style.borderColor="red"
+            document.getElementById("email").style.borderColor="red"
+
+            return;
+        }
+        localStorage.setItem("username", inputusername.value);
+        localStorage.setItem("password", inputpassword.value);
+        localStorage.setItem("email", inputemail.value);
+        document.getElementById("demo").innerHTML="Tạo tài khoản thành công";
+        window.location.href="login.html"
+    })
+</script>
+</body>
+</html>
